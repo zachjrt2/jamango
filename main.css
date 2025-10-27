@@ -1,0 +1,154 @@
+/* hellfire-halloween.css - paste into your global CSS or <style> */
+:root {
+  --hf-bg-1: linear-gradient(135deg, #050003 0%, #160204 40%, #2a0404 100%);
+  --hf-deep-red: #3a0000;
+  --hf-crimson: #8B0000;
+  --hf-blood: #D00000;
+  --hf-ember: #FF3B3B;
+  --hf-lava: #FF6B00;
+  --hf-accent: #FF2D2D;
+  --hf-glow: rgba(208, 0, 0, 0.9);
+  --hf-soft-glow: rgba(255, 59, 59, 0.18);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes breath {
+  0% { transform: translateY(0) scale(1); box-shadow: 0 12px 30px rgba(208,0,0,0.25); }
+  50% { transform: translateY(-3px) scale(1.005); box-shadow: 0 22px 60px rgba(208,0,0,0.4); }
+  100% { transform: translateY(0) scale(1); box-shadow: 0 12px 30px rgba(208,0,0,0.25); }
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); box-shadow: 0 0 8px rgba(208,0,0,0.25); }
+  18% { transform: scale(1.04); box-shadow: 0 0 26px rgba(255,59,59,0.75); }
+  40% { transform: scale(0.98); box-shadow: 0 0 10px rgba(208,0,0,0.45); }
+  100% { transform: scale(1); box-shadow: 0 0 8px rgba(208,0,0,0.25); }
+}
+
+/* stronger heartbeat for player's own bubble */
+@keyframes heartbeat-strong {
+  0% { transform: scale(1); }
+  12% { transform: scale(1.08); }
+  34% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+@keyframes banner-throb {
+  0% { transform: translateY(0) scale(1); box-shadow: 0 12px 30px rgba(208,0,0,0.4); }
+  50% { transform: translateY(-4px) scale(1.02); box-shadow: 0 24px 60px rgba(255,59,59,0.6); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes flowing-lava {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes subtle-lava {
+  0% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(-6deg) brightness(1.02); }
+  100% { filter: hue-rotate(0deg); }
+}
+
+@keyframes button-blood-glow {
+  0% { box-shadow: 0 6px 20px rgba(208,0,0,0.4); transform: translateY(0) scale(1); }
+  50% { box-shadow: 0 12px 40px rgba(255,59,59,0.6), inset 0 2px 0 rgba(255,200,200,0.08); transform: translateY(-2px) scale(1.02); }
+  100% { box-shadow: 0 6px 20px rgba(208,0,0,0.4); transform: translateY(0) scale(1); }
+}
+
+@keyframes hover-jitter {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-1px) rotate(-0.6deg); }
+  50% { transform: translateY(0) rotate(0.6deg); }
+  75% { transform: translateY(-1px) rotate(-0.3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes rune-flicker {
+  0% { opacity: 0.95; text-shadow: 0 0 8px rgba(255,59,59,0.9); transform: translateY(0); }
+  30% { opacity: 1; text-shadow: 0 0 18px rgba(255,40,40,1); transform: translateY(-1px); }
+  60% { opacity: 0.86; text-shadow: 0 0 6px rgba(208,0,0,0.6); transform: translateY(0); }
+  100% { opacity: 0.95; }
+}
+
+@keyframes text-flicker {
+  0% { opacity: 1; filter: none; }
+  40% { opacity: 0.96; filter: blur(0.2px); }
+  41% { opacity: 0.4; filter: blur(0.8px) hue-rotate(-8deg); transform: translateX(0.6px); }
+  42% { opacity: 1; filter: none; transform: translateX(0); }
+  100% { opacity: 1; }
+}
+
+@keyframes toast-flicker {
+  0% { box-shadow: 0 12px 40px rgba(208,0,0,0.35); transform: translateY(0); }
+  50% { box-shadow: 0 20px 60px rgba(255,59,59,0.5); transform: translateY(-6px) scale(1.01); }
+  100% { box-shadow: 0 12px 40px rgba(208,0,0,0.35); transform: translateY(0); }
+}
+
+@keyframes emberFloat {
+  0% { transform: translateY(0) translateX(0) scale(.6); opacity: 0.9; filter: blur(0.6px); }
+  100% { transform: translateY(-180px) translateX(30px) scale(1.2); opacity: 0; filter: blur(2px); }
+}
+
+@keyframes waypoint-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 18px rgba(255,59,59,0.9); }
+  50% { transform: scale(1.12); box-shadow: 0 0 50px rgba(255,59,59,0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Ember particle pseudo-element ---------- */
+/* Usage: add .ember-particles to a container to get subtle rising embers */
+.ember-particles {
+  position: relative;
+  overflow: visible;
+}
+.ember-particles::before,
+.ember-particles::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 0; right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  background-image:
+    radial-gradient(circle at 10% 90%, rgba(255,59,59,0.6) 0px, transparent 8px),
+    radial-gradient(circle at 70% 80%, rgba(255,120,60,0.32) 0px, transparent 12px),
+    radial-gradient(circle at 40% 60%, rgba(255,40,40,0.18) 0px, transparent 16px);
+  mix-blend-mode: lighten;
+  opacity: 0.85;
+  animation: ember-overlay 12s linear infinite;
+  transform: translateZ(0);
+}
+@keyframes ember-overlay {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  50% { transform: translateY(-40px) scale(1.02); opacity: 0.96; filter: blur(.2px); }
+  100% { transform: translateY(-110px) scale(1.15); opacity: 0.6; }
+}
+/* individual ember nodes (optional extra markup) */
+.ember {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,200,150,1), rgba(255,59,59,1));
+  box-shadow: 0 0 12px rgba(255,59,59,0.95);
+  animation: emberFloat var(--ember-duration, 6s) linear infinite;
+  opacity: 0.92;
+}
+
+/* helper class to apply the heartbeat "master" */
+.hf-heartbeat {
+  animation: heartbeat 3s ease-in-out infinite;
+  will-change: transform, box-shadow;
+}
+
+/* flicker helper for dramatic hover states */
+.hf-flicker-on-hover:hover { animation: rune-flicker 1.8s steps(3,end) infinite; }
+
+/* reduce-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .hf-heartbeat, .hfjitter, .ember, .ember-particles, .hf-flicker-on-hover {
+    animation: none !important;
+    transition: none !important;
+  }
+}
